@@ -1,4 +1,6 @@
-@include('layouts.auth.authheader')
+@extends('layouts.auth.authindex')
+@section('caption','Contact Info')
+@section('content')
 
 {{-- start reactjs or vue.js --}}
 
@@ -34,4 +36,4 @@
 
 
 
-@include('layouts.auth.authfooter')
+@endsection

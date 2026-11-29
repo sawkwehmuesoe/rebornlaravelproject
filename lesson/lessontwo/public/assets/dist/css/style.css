@@ -24,6 +24,22 @@ a{
     background-color: #000;
 }
 
+.sidebars::-webkit-scrollbar{
+    width: 0;
+}
+
+/* .sidebars::-webkit-scrollbar-track{
+    background-color: red;
+} */
+
+/* .sidebars::-webkit-scrollbar-thumb{
+    background-color: green;
+} */
+
+/* .sidebars::-webkit-scrollbar-thumb:hover{
+    background-color: red;
+} */
+
 .nav-item.nav-categories{
     color: #fff;
     margin:10px 0;
@@ -208,6 +224,22 @@ a{
     z-index: 200;
 
     display: none;
+}
+
+.right-panels::-webkit-scrollbar{
+    width: 1px;
+}
+
+.right-panels::-webkit-scrollbar-track{
+    background-color: #f4f4f4;
+}
+
+.right-panels::-webkit-scrollbar-thumb{
+    background-color: #888;
+}
+
+.right-panels::-webkit-scrollbar-thumb:hover{
+    background-color: #555;
 }
 
 .right-panels h6{

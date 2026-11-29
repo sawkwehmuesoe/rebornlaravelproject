@@ -5,18 +5,23 @@ use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\AnnouncementsController;
 use App\Http\Controllers\CategoriesController;
+use App\Http\Controllers\CitiesController;
 use App\Http\Controllers\ContactsController;
+use App\Http\Controllers\CountriesController;
 use App\Http\Controllers\DaysController;
 use App\Http\Controllers\GendersController;
+use App\Http\Controllers\LeadsController;
 use App\Http\Controllers\LeavesController;
 use App\Http\Controllers\PostsController;
 use App\Http\Controllers\PaymentTypesController;
+use App\Http\Controllers\RegionsController;
 use App\Http\Controllers\RelativesController;
 use App\Http\Controllers\ReligionsController;
 use App\Http\Controllers\RolesController;
 use App\Http\Controllers\StagesController;
 use App\Http\Controllers\StatusesController;
 use App\Http\Controllers\TagsController;
+use App\Http\Controllers\TownshipsController;
 use App\Http\Controllers\TypesController;
 use App\Http\Controllers\WarehousesController;
 
@@ -45,6 +50,9 @@ Route::middleware('auth')->group(function () {
     Route::resource('contacts',ContactsController::class);
     Route::delete('contactsbulkdeletes',[ContactsController::class,'bulkdeletes'])->name("contacts.bulkdeletes");
 
+    Route::resource('/leads',LeadsController::class);
+    Route::post('leads/pipeline/{id}',[LeadsController::class,'convertostudent'])->name("leads.pipeline");
+
     Route::resource('leaves',LeavesController::class);
     Route::put('/leaves/{id}/updatestage',[LeavesController::class, 'updatestage'])->name('leaves.updatestage');
     Route::delete('leavesbulkdeletes',[LeavesController::class,'bulkdeletes'])->name('leaves.bulkdeletes');
@@ -67,6 +75,12 @@ Route::middleware('auth')->group(function () {
 
     Route::resource('categories',CategoriesController::class);
     Route::delete('categoriesbulkdeletes',[CategoriesController::class,'bulkdeletes'])->name('categories.bulkdeletes');
+
+    Route::resource('cities',CitiesController::class);
+    Route::delete('citiesbulkdeletes',[CitiesController::class,'bulkdeletes'])->name('cities.bulkdeletes');
+
+    Route::resource('countries',CountriesController::class);
+    Route::delete('countriesbulkdeletes',[CountriesController::class,'bulkdeletes'])->name('countries.bulkdeletes');
     
     Route::resource('days',DaysController::class);
     Route::delete('daysbulkdeletes',[DaysController::class,'bulkdeletes'])->name('days.bulkdeletes');
@@ -77,6 +91,9 @@ Route::middleware('auth')->group(function () {
     Route::resource('paymenttypes',PaymentTypesController::class);
     Route::delete('paymenttypesbulkdeletes',[PaymentTypesController::class,'bulkdeletes'])->name('paymenttypes.bulkdeletes');
 
+    Route::resource('regions',RegionsController::class);
+    Route::delete('regionsbulkdeletes',[RegionsController::class,'bulkdeletes'])->name('regions.bulkdeletes');
+
     Route::resource('relatives',RelativesController::class);
     Route::delete('relativesbulkdeletes',[RelativesController::class,'bulkdeletes'])->name('relatives.bulkdeletes');
 
@@ -85,6 +102,9 @@ Route::middleware('auth')->group(function () {
 
     Route::resource('stages',StagesController::class);
     Route::delete('stages',[StagesController::class,'bulkdeletes'])->name('stages.bulkdeletes');
+
+    Route::resource('townships',TownshipsController::class);
+    Route::delete('townshipsbulkdeltes',[TownshipsController::class,'bulkdeletes'])->name('townships.bulkdeletes');
 
     Route::resource('tags',TagsController::class);
     Route::delete('tagsbulkdeltes',[TagsController::class,'bulkdeletes'])->name('tags.bulkdeletes');

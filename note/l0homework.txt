@@ -53,9 +53,6 @@ $table->foreignId('user_id')->constrained(
 )->onUpdate('cascade')->onDelete('cascade');
 $table->timestamps();
 
-
-
-
 ----------------------------------------------
 
 7 FEB / 6 Nov
@@ -76,3 +73,16 @@ Bulk Delete ajax to all index page .
 pagination & filter functions to all index page.
 
 ----------------------------------------------
+
+14 March 2025 / Nov 17
+
+country crud control , ui 
+region crud control , ui 
+city crud control , ui 
+
+township crud control , ui 
+
+----------------------------------------------
+
+project manager explain about workflow , and I understand 50% not all the flow. when Project Manager ask me do you understand 
+what should i say and to explain again . My problem is English I am in the middle of intermediate and Advance English. So , in that explaination some word are not easy to understand and remember .
