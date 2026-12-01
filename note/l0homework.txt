@@ -84,5 +84,14 @@ township crud control , ui
 
 ----------------------------------------------
 
+25 April 2025 / 30 Nov 2025
+
+All Model > create API controller 
+Api Routes 
+Resource / Collection
+
+----------------------------------------------
+
+
 project manager explain about workflow , and I understand 50% not all the flow. when Project Manager ask me do you understand 
 what should i say and to explain again . My problem is English I am in the middle of intermediate and Advance English. So , in that explaination some word are not easy to understand and remember .

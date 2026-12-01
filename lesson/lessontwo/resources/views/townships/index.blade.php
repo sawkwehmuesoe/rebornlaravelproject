@@ -22,7 +22,7 @@
                         </div>
 
                         <div class="col-md-2 form-group">
-                            <label for="region_id">Country</label>                                   
+                            <label for="region_id">Region</label>                                   
                             <select name="region_id" id="region_id" class="form-select form-select-sm rounded-0" >
                                 <option selected disabled>Choose a region</option>
                                     @foreach($regions as $id=>$name)
@@ -32,7 +32,7 @@
                         </div>
 
                         <div class="col-md-2 form-group">
-                            <label for="city_id">Country</label>                                   
+                            <label for="city_id">City</label>                                   
                             <select name="city_id" id="city_id" class="form-select form-select-sm rounded-0" >
                                 <option selected disabled>Choose a city</option>
                                     @foreach($cities as $id=>$name)
@@ -42,7 +42,7 @@
                         </div>
                         
                         <div class="col-md-2 form-group">
-                            <label for="name">Name <span class="text-danger">*</span></label>                            
+                            <label for="name">Township Name <span class="text-danger">*</span></label>                            
                             <input type="text" name="name" id="name" class="form-control form-control-sm rounded-0" placeholder="Enter Township Name" />
                         </div>
 
