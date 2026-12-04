@@ -13,7 +13,7 @@
 
                         <div class="col-md-2 form-group">
                             <label for="country_id">Country</label>                                   
-                            <select name="country_id" id="country_id" class="form-select form-select-sm rounded-0" >
+                            <select name="country_id" id="country_id" class="form-select form-select-sm rounded-0 country_id" >
                                 <option selected disabled>Choose Country</option>
                                     @foreach($countries as $id=>$name)
                                         <option value="{{$id}}">{{$name}}</option>
@@ -23,21 +23,17 @@
 
                         <div class="col-md-2 form-group">
                             <label for="region_id">Region</label>                                   
-                            <select name="region_id" id="region_id" class="form-select form-select-sm rounded-0" >
+                            <select name="region_id" id="region_id" class="form-select form-select-sm rounded-0 region_id" >
                                 <option selected disabled>Choose a region</option>
-                                    @foreach($regions as $id=>$name)
-                                        <option value="{{$id}}">{{$name}}</option>
-                                    @endforeach
+                                
                             </select>
                         </div>
 
                         <div class="col-md-2 form-group">
                             <label for="city_id">City</label>                                   
-                            <select name="city_id" id="city_id" class="form-select form-select-sm rounded-0" >
+                            <select name="city_id" id="city_id" class="form-select form-select-sm rounded-0 city_id" >
                                 <option selected disabled>Choose a city</option>
-                                    @foreach($cities as $id=>$name)
-                                        <option value="{{$id}}">{{$name}}</option>
-                                    @endforeach
+                                   
                             </select>
                         </div>
                         
@@ -168,6 +164,76 @@
 
 
         $(document).ready(function(){
+
+            // Start Dynamic Select Option 
+
+            $(document).on('change','.country_id',function(){
+
+                const getcountryid = $(this).val();
+                // console.log(getcountryid);
+
+                let opforregion = "";
+                let opforcity = "";
+
+                $.ajax({
+                    url:`api/filter/regions/${getcountryid}`,
+                    type:"GET",
+                    dataType:'json',
+                    success:function(response){
+                        console.log(response); 
+                        console.log(response.data); 
+
+                        $('.region_id').empty();
+                        $('.city_id').empty();
+
+                        opforregion += `<option selected disabled>Choose a region</option>`;
+                        opforcity += `<option selected disabled>Choose a city</option>`;
+
+                        for(let x = 0; x < response.data.length;x++){
+                            opforregion += `<option value="${response.data[x].id}">${response.data[x].name}</option>`
+                        }
+
+                        $('.region_id').append(opforregion);
+                        $('.city_id').append(opforcity);
+                    },
+                    error:function(response){
+                        console.log("Error : ", response);
+                    }
+                })
+
+            })
+
+            $(document).on('change','.region_id',function(){
+
+                const getregionid = $(this).val();
+                console.log("here region id" ,getregionid);
+
+                let opforcity = "";
+
+                $.ajax({
+                    url:`api/filter/cities/${getregionid}`,
+                    type:"GET",
+                    dataType:'json',
+                    success:function(response){
+                        console.log(response); 
+                        console.log(response.data); 
+                        
+                        $('.city_id').empty();
+
+                        opforcity += `<option selected disabled>Choose a city</option>`;
+
+                        for(let y = 0; y < response.data.length;y++){
+                            opforcity += `<option value="${response.data[y].id}">${response.data[y].name}</option>`
+                        }
+
+                        $('.city_id').append(opforcity);
+                    },
+                    error:function(response){
+                        console.log("Error : ", response);
+                    }
+                })
+
+            })
 
             // Single Delete 
             $('.delete-btn').click(function(){

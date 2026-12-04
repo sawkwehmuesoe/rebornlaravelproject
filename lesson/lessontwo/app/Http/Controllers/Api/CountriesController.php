@@ -17,7 +17,6 @@ class CountriesController extends Controller
     {
         $countries = Country::all();
         // return CountriesResource::collection($countries);
-
         return new CountriesCollection($countries);
     }
 

@@ -31,9 +31,8 @@ class TownshipsController extends Controller
         $townships = $query->paginate(5)->appends($request->except('page'));
         $statuses = Status::whereIn('id',[3,4])->get();
         $countries = Country::orderBy('name','asc')->pluck('name','id');
-        $regions = Region::orderBy('name','asc')->pluck('name','id');   
-        $cities = City::orderBy('name','asc')->pluck('name','id');  
-        return view('townships.index',compact('townships','statuses','countries','regions','cities'));
+        
+        return view('townships.index',compact('townships','statuses','countries'));
     }
 
     /**
@@ -50,7 +49,7 @@ class TownshipsController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'name'=>'required|unique:countries,name',
+            'name'=>'required',
             'country_id'=>'required',
             'region_id'=>'required',
             'city_id'=>'required',
@@ -98,22 +97,22 @@ class TownshipsController extends Controller
     public function update(Request $request, string $id)
     {
         $request->validate([
-            'name'=>'required|unique:countries,name',
-            'country_id'=>'required',
-            'region_id'=>'required',
-            'city_id'=>'required',
-            'status_id'=>'required|in:3,4'
+            'editname'=>'required'.$id,
+            'editcountry_id'=>'required',        
+            'editregion_id'=>'required',        
+            'editcity_id'=>'required',            
+            'editstatus_id'=>'required|in:3,4'
         ]);
         $user = Auth::user();
         $user_id = $user->id;
 
         $township = Township::findOrFail($id);
-        $township->name = $request['name'];
+        $township->name = $request['editname'];
         $township->slug = Str::slug($request['name']);
-        $township->country_id = $request['country_id'];
-        $township->region_id = $request['region_id'];
-        $township->city_id = $request['city_id'];
-        $township->status_id = $request['status_id'];
+        $township->country_id = $request['editcountry_id'];
+        $township->region_id = $request['editregion_id'];
+        $township->city_id = $request['editcity_id'];
+        $township->status_id = $request['editstatus_id'];
         $township->user_id = $user_id;
     
         $region->save();

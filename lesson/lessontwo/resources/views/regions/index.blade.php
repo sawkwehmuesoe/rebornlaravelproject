@@ -109,7 +109,7 @@
                                 </td>                              
                                 <td>{{($regions->currentPage() - 1) * $regions->perPage() + $idx + 1}}</td>
                                 <td>{{$region->name}}</td>
-                                <td>{{$region->coutry->name}}</td>
+                                <td>{{$region->country->name}}</td>
                                 <td>{{$region->status->name}}</td>
                                 <td>{{$region['user']['name']}}</td>
                                 <td>{{$region->created_at->format('d M Y')}}</td>

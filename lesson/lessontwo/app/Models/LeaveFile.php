@@ -16,6 +16,4 @@ class LeaveFile extends Model
     public function leave(){
         return $this->belongsTo(Leave::class);
     }
-
-    
 }
