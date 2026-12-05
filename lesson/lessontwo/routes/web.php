@@ -103,7 +103,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('stages',StagesController::class);
     Route::delete('stages',[StagesController::class,'bulkdeletes'])->name('stages.bulkdeletes');
 
-    Route::resource('townships',TownshipsController::class);
+    Route::resource('/townships',TownshipsController::class);
     Route::delete('townshipsbulkdeltes',[TownshipsController::class,'bulkdeletes'])->name('townships.bulkdeletes');
 
     Route::resource('tags',TagsController::class);

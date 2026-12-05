@@ -16,6 +16,7 @@ class Lead extends Model
         'age',
         'email',
         'country_id',
+        'region_id',
         'city_id',
         'user_id',
         'coverted',
@@ -28,6 +29,10 @@ class Lead extends Model
 
     public function country(){
         return $this->belongsTo(Country::class);
+    }
+
+    public function region(){
+        return $this->belongsTo(Region::class);
     }
 
     public function city(){

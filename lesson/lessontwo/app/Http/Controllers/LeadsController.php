@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Notification;
 
 use App\Models\Lead;
 use App\Models\Country;
+use App\Models\Region;
 use App\Models\City;
 use App\Models\Gender;
 use App\Models\Stage;
@@ -30,7 +31,7 @@ class LeadsController extends Controller
     {
         $data['genders'] = Gender::where('status_id',3)->orderBy('name','asc')->get()->pluck('name','id');
         $data['countries'] = Country::where('status_id',3)->orderBy('name','asc')->get();
-        return view('leaves.create',$data);
+        return view('leads.create',$data);
     }
 
     /**
@@ -45,6 +46,7 @@ class LeadsController extends Controller
             'age'=>"required|integer|min:14|max:45",
             'email'=>"required|string|email|max:100|unique:leads,email",
             'country_id'=>"required|exists:countries,id",
+            'region_id'=>"required|exists:regions,id",
             'city_id'=>"required|exists:cities,id"
         ]);
 
@@ -57,7 +59,8 @@ class LeadsController extends Controller
         $lead->gender_id = $request['gender_id'];
         $lead->age = $request['age'];
         $lead->email = $request['email'];
-        $lead->country_id = $request['country_id']; 
+        $lead->country_id = $request['country_id'];
+        $lead->region_id = $request['region_id']; 
         $lead->city_id = $request['city_id'];        
         $lead->user_id = $user_id;
 
@@ -84,6 +87,7 @@ class LeadsController extends Controller
         $data['lead'] = Lead::findOrFail($id);
         $data['genders'] = Gender::where('status_id',3)->orderBy('name','asc')->get()->pluck('name','id');
         $data['countries'] = Country::where('status_id',3)->orderBy('name','asc')->get();
+        $data['regions'] = Region::where('status_id',3)->orderBy('name','asc')->get();
         $data['cities'] = City::where('status_id',3)->orderBy('name','asc')->get();
         return view('leaves.create',$data);
     }
@@ -99,7 +103,7 @@ class LeadsController extends Controller
             'gender_id'=>"required|exists:genders,id",
             'age'=>"required|integer|min:14|max:45",
             'email'=>"required|string|email|max:100|unique:leads,email,".$id,
-            'country_id'=>"required|exists:countries,id",
+            'region_id'=>"required|exists:regions,id",
             'city_id'=>"required|exists:cities,id"
         ]);
 
@@ -113,6 +117,7 @@ class LeadsController extends Controller
         $lead->age = $request['age'];
         $lead->email = $request['email'];
         $lead->country_id = $request['country_id']; 
+        $lead->region_id = $request['region_id']; 
         $lead->city_id = $request['city_id'];        
         $lead->user_id = $user_id;
 

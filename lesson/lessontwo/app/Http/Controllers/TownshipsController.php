@@ -67,7 +67,6 @@ class TownshipsController extends Controller
         $township->city_id = $request['city_id'];
         $township->status_id = $request['status_id'];
         $township->user_id = $user_id;
-        
 
         $township->save();
 
@@ -115,7 +114,7 @@ class TownshipsController extends Controller
         $township->status_id = $request['editstatus_id'];
         $township->user_id = $user_id;
     
-        $region->save();
+        $township->save();
 
         session()->flash("success","Update Successfully");
         return redirect(route('townships.index'));

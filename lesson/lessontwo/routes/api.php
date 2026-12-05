@@ -55,7 +55,7 @@ Route::apiResource('/stages',StagesController::class);
 Route::apiResource('/statuses',StatusesController::class);
 Route::apiResource('/students',StudentsController::class);
 Route::apiResource('/tags',TagsController::class);
-Route::apiResource('/townships',TownshipsController::class);
+// Route::apiResource('/townships',TownshipsController::class);
 Route::apiResource('/types',TypesController::class);
 Route::apiResource('/warehouses',WarehousesController::class);
 
