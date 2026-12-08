@@ -1,0 +1,190 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+
+use App\Models\Student;
+use App\Models\StudenPhone;
+use App\Models\Country;
+use App\Models\Region;
+use App\Models\City;
+use App\Models\Gender;
+use App\Models\Stage;
+use App\Models\User;
+
+class StudentsController extends Controller
+{
+    public function index(Request $request)
+    {
+        $students = Student::all();        
+        return view('students.index',compact('students'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        $data['genders'] = Gender::where('status_id',3)->orderBy('name','asc')->get()->pluck('name','id');
+        $data['countries'] = Country::where('status_id',3)->orderBy('name','asc')->get();
+        return view('students.create',$data);
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        $request->validate([            
+            'firstname'=>"required|string|max:100",
+            'lastname'=>"required|string|max:100",
+            'remark'=>"string|max:1000",
+        ]);
+
+        $user = Auth::user();
+        $user_id = $user->id;
+
+        $student = new Student();
+        $student->firstname = $request['firstname'];
+        $student->lastname = $request['lastname'];
+        $student->slug = Str::slug($request['firstname']);
+        $student->gender_id = $request['gender_id'];
+        $student->remark = $request['remark'];    
+        $student->user_id = $user_id;
+
+        $student->save();
+
+        // Create New Student Phone 
+
+        if(!empty($request->input('phone'))){
+
+            // Method 1 
+            foreach($request['phone'] as $phone){
+
+                $phonedatas = [
+                    'student_id' =>$student['id'],
+                    'phone' => $phone
+                ];
+
+                StudenPhone::insert($phonedatas);
+
+            } 
+
+            // Method 2 
+
+
+
+        }
+
+        session()->flash("success","New student Created");
+        return redirect(route('students.index'));
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        $student = Student::findOrFail($id);
+        return view('students.show',["student"=>$student]);
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        $data['student'] = Student::findOrFail($id);
+        $data['studentphones'] = StudentPhone::where('student_id',$id)->get();
+
+        $data['genders'] = Gender::where('status_id',3)->orderBy('name','asc')->get()->pluck('name','id');
+        $data['countries'] = Country::where('status_id',3)->orderBy('name','asc')->get();
+        $data['regions'] = Region::where('status_id',3)->orderBy('name','asc')->get();
+        $data['cities'] = City::where('status_id',3)->orderBy('name','asc')->get();
+        return view('leaves.edit',$data);
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        $request->validate([            
+            'firstname'=>"required|string|max:100",
+            'lastname'=>"required|string|max:100",
+            'remark'=>"string|max:1000",
+        ]);
+
+        $user = Auth::user();
+        $user_id = $user->id;
+
+        $student = Student::findOrFail($id);
+        $student->firstname = $request['firstname'];
+        $student->lastname = $request['lastname'];
+        $student->slug = Str::slug($request['firstname']);
+        $student->dob = $request['dob'];
+        $student->gender_id = $request['gender_id'];
+        $student->age = $request['age'];
+        $student->email = $request['email'];
+        $student->country_id = $request['country_id']; 
+        $student->region_id = $request['region_id']; 
+        $student->city_id = $request['city_id'];
+        $student->township_id = $request['township_id'];        
+        $student->address = $request['address'];
+        $student->religion_id = $request['religion_id'];
+        $student->nationalid = $request['nationalid'];
+        $student->remark = $request['remark'];
+        $student->user_id = $user_id;
+        $student->save();
+
+        // Handling Sudent Phone Update or Create 
+        // for create new phone 
+        if($request->has('nerphone')){
+            $newphones = $request->newphone;
+
+            foreach($newphones as $newphone){
+                $newphonedatas = [
+                    'student_id'=>$student['id'],
+                    'phone'=> $newphone
+                ];
+
+                StudentPhone::create($newphonedatas);
+            }
+        }
+
+        // for update existing phone 
+        if($request->has('phone')){
+             
+        }
+            
+        session()->flash("success","Update Successfully");
+        return redirect(route('students.index'));
+    }
+
+    public function bulkdeletes(Request $id){
+       try{
+            $getselectedids = $request->selectedids;
+            Student::whereIn('id',$getselectedids)->delete();
+            return Response::json(["success"=>"Selected data have been deleted successfully."]);
+        }catch(Exception $e){
+            Log::error($e->getMessage());
+            return Response::json(["status"=>"Failed","message"=>$e->getMessage()]);
+        }
+    }
+
+    public function mailbox(Request $request){
+
+    }
+
+    public function quicksearch(Request $request){
+        $students = "";
+
+        if($request->keyword != ""){
+            $students = Student::where('regnumber','LIKE','%'.$request->keyword.'%')->get();
+        }
+
+        return response()->json(['datas'=>$students]);
+    }
+}
