@@ -6,9 +6,7 @@
             
     <form id="stepform" action="{{ route('register.storestep1') }}" method="POST" >
         @csrf
-                
-       
-
+            
         <!-- Email Address -->
         <div class="form-group mb-3">                    
             <input type="email" name="email" id="email" class="form-control form-control-sm rounded-0" placeholder="Email" value="{{old('email')}}"/>                                  

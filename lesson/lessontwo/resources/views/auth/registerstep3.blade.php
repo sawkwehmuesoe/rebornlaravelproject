@@ -12,11 +12,18 @@
             <label for="country_id">Country <span>*</span></label>
             <select name="country_id" id="country_id" class="form-select form-select-sm rounded-0" >
                 <option selected disabled>Choose a country</option>
-                {{-- 
-                     @foreach ($countries as $country)
+                
+                    @foreach ($countries as $country)
                             <option vlaue="{{$country['id']}}">{{$country->name}}</option>
                     @endforeach
-                --}}
+               
+            </select>                   
+        </div>
+
+        <div class="form-group mb-3">                    
+            <label for="region_id">Region <span>*</span></label>
+            <select name="region_id" id="region_id" class="form-select form-select-sm rounded-0" >
+                <option selected disabled>Choose a region</option>              
             </select>                   
         </div>
 
