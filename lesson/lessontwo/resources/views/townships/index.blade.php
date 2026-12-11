@@ -176,7 +176,7 @@
                 let opforcity = "";
 
                 $.ajax({
-                    url:`api/filter/regions/${getcountryid}`,
+                    url:`/api/filter/regions/${getcountryid}`,
                     type:"GET",
                     dataType:'json',
                     success:function(response){
@@ -211,7 +211,7 @@
                 let opforcity = "";
 
                 $.ajax({
-                    url:`api/filter/cities/${getregionid}`,
+                    url:`/api/filter/cities/${getregionid}`,
                     type:"GET",
                     dataType:'json',
                     success:function(response){

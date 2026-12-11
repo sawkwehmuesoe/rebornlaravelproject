@@ -21,7 +21,7 @@
             <select name="gender_id" id="gender_id" class="form-select form-select-sm rounded-0" >
                 <option selected disabled>Choose a gender</option>    
                     @foreach ($genders as $gender)
-                            <option vlaue="{{$gender->id}}">{{$gender->name}}</option>
+                            <option value="{{$gender->id}}">{{$gender->name}}</option>
                     @endforeach
             </select>                   
         </div>

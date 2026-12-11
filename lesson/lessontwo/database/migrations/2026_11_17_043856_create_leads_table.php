@@ -20,6 +20,7 @@ return new class extends Migration
             $table->integer('age');
             $table->string('email')->unique();
             $table->unsignedBigInteger('country_id');
+            $table->unsignedBigInteger('region_id');
             $table->unsignedBigInteger('city_id');
             $table->unsignedBigInteger('user_id')->nullable();
             $table->boolean('coverted')->default(false);

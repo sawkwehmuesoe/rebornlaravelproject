@@ -42,4 +42,28 @@ class Lead extends Model
     public function user(){
         return $this->belongsTo(User::class);
     }   
+
+    protected static function boot(){
+        parent::boot();
+
+        static::creating(function($lead){
+            $lead->leadnumber = self::generateleadid();
+        });
+    }
+
+    protected static function generateleadid(){
+        
+        $lastestlead = \DB::table('leads')->orderBy('id','desc')->first();
+        $latestid = $lastestlead ? $lastestlead->id : 0;
+
+        $newleadid = "LD".str_pad($latestid+1,8,'0',STR_PAD_LEFT);
+
+        // +1 again and again if the new lead id is unique 
+        while(\DB::table('leads')->where('leadnumber',$newleadid)->exists()){
+            $latestid++;
+            $newleadid = "LD".str_pad($latestid,8,'0',STR_PAD_LEFT);
+        }
+
+        return $newleadid;
+    }
 }

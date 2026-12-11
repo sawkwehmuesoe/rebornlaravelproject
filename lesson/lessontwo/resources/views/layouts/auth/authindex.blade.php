@@ -9,7 +9,7 @@
         <section>
             <div class="vh-100 d-flex justify-content-center align-items-center">
                 <div class="row">
-                    <div class="col-4 p-4">
+                    <div class="col-4 p-4 mx-auto">
                         <!-- start inner content area -->
                         <div class="row">
 
