@@ -23,7 +23,7 @@ return new class extends Migration
             $table->unsignedBigInteger('region_id');
             $table->unsignedBigInteger('city_id');
             $table->unsignedBigInteger('user_id')->nullable();
-            $table->boolean('coverted')->default(false);
+            $table->boolean('converted')->default(false);
             $table->unsignedBigInteger('student_id')->nullable();
             $table->timestamps();
         });

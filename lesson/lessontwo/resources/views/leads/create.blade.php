@@ -47,8 +47,8 @@
                                     <label for="country_id">Country</label>                                   
                                     <select name="country_id" id="country_id" class="form-select form-select-sm rounded-0 country_id" >
                                         <option selected disabled>Choose Country</option>
-                                            @foreach($countries as $id=>$name)
-                                                <option value="{{$id}}">{{$name}}</option>
+                                            @foreach($countries as $country)
+                                                <option value="{{$country->id}}">{{$country->name}}</option>
                                             @endforeach
                                     </select>
                                 </div>
@@ -67,11 +67,6 @@
                                         <option selected disabled>Choose a city</option>
                                         
                                     </select>
-                                </div> 
-
-                                <div class="col-md-12 form-group mb-3">
-                                    <label for="content">Content <span class="text-danger">*</span></label>                                                                    
-                                    <textarea name="content" id="content" rows="5" class="form-control form-control-sm rounded-0">{{old('content')}}</textarea>
                                 </div>  
 
                                 <div class="col-md-12 d-flex justify-content-end">                            
@@ -95,33 +90,8 @@
 @endsection
 
 @section('css')
-    <link href="{{asset('assets/libs/select2/select2-develop/dist/css/select2.min.css')}}" rel="stylesheet" type="text/css" />
-    <link rel="stylesheet" href="{{asset('assets/libs/summernote/summernote-lite.min.css')}}" type="text/css" />
-    <link rel="stylesheet" href="{{asset('assets/libs/flatpickr/flatpickr.min.css')}}" type="text/css" />
 
-    <style type="text/css">
-        /* Start Gallery */
-        .gallery{
-			width: 100%;
-			background-color: #eee;
-			color: #aaa;
 
-			text-align: center;
-			padding: 10px;
-
-		}
-
-		.removetxt span{
-			display: none;
-		}
-
-		.gallery img{
-			width: 100px;
-			height: 100px;
-			border: 2px dashed #000;
-		}
-        /* End Gallery */
-    </style>
 @endsection
 
 @section('scripts')
@@ -133,68 +103,79 @@
 <script type="text/javascript">
 
 
+
+
         $(document).ready(function(){
-            $('#post_id').select2({
-                placeholder:"Choose Class"
-            });
-            $('#tag').select2({
-                placeholder:"Choose authorize person"
-            });
+           
+            // Start Dynamic Select Option 
 
-            $("#content").summernote({
-                placeholder:'Say Somethings...',
-                height:120,
-                toolbar:[                    
-                    ['font',['bold','underline','clear']],
-                    ['color',['color']],
-                    ['para',['ul','ol','paragraph']],
-                    ['insert',['link']]
-                ]
-            });
+            $(document).on('change','.country_id',function(){
 
-            $("#startdate,#enddate").flatpickr({
-                dateFormat: "Y-m-d H:i",
-                minDate:"today",
-                maxDate:new Date().fp_incr(30)
-            });
+                const getcountryid = $(this).val();
+                console.log(getcountryid);
 
-            // Start Multi Profile Preview
+                let opforregion = "";
+                let opforcity = "";
 
-            var previewimage = function(input,output){
+                $.ajax({
+                    url:`/api/filter/regions/${getcountryid}`,
+                    type:"GET",
+                    dataType:'json',
+                    success:function(response){
+                        console.log(response); 
+                        console.log(response.data); 
 
-            if(input.files){
+                        $('.region_id').empty();
+                        $('.city_id').empty();
 
-                var totalfiles = input.files.length;
-                console.log(totalfiles);
+                        opforregion += `<option selected disabled>Choose a region</option>`;
+                        opforcity += `<option selected disabled>Choose a city</option>`;
 
-                if(totalfiles > 0){
-                    $(".gallery").addClass('removetxt');
-                }else{
-                    $(".gallery").removeClass('removetxt');
-                }
+                        for(let x = 0; x < response.data.length;x++){
+                            opforregion += `<option value="${response.data[x].id}">${response.data[x].name}</option>`
+                        }
 
-                for(var i=0; i < totalfiles ; i++){
-                    // console.log(i);
-
-                    var filereader = new FileReader();
-
-                    filereader.onload = function(e){
-                        $($.parseHTML('<img>')).attr('src',e.target.result).appendTo(output);
+                        $('.region_id').append(opforregion);
+                        $('.city_id').append(opforcity);
+                    },
+                    error:function(response){
+                        console.log("Error : ", response);
                     }
+                })
 
-                    filereader.readAsDataURL(input.files[i]);
+            });
 
-                }
+            $(document).on('change','.region_id',function(){
 
-            }
+                const getregionid = $(this).val();
+                console.log("here region id" ,getregionid);
 
-            }
+                let opforcity = "";
 
-            $("#image").change(function(){
-                previewimage(this,'label.gallery');
+                $.ajax({
+                    url:`/api/filter/cities/${getregionid}`,
+                    type:"GET",
+                    dataType:'json',
+                    success:function(response){
+                        console.log(response); 
+                        console.log(response.data); 
+                        
+                        $('.city_id').empty();
+
+                        opforcity += `<option selected disabled>Choose a city</option>`;
+
+                        for(let y = 0; y < response.data.length;y++){
+                            opforcity += `<option value="${response.data[y].id}">${response.data[y].name}</option>`
+                        }
+
+                        $('.city_id').append(opforcity);
+                    },
+                    error:function(response){
+                        console.log("Error : ", response);
+                    }
+                })
+
             })
-
-            // End Multi Profile Preview
 
         });
 

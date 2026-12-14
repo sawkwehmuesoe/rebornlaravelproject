@@ -24,18 +24,24 @@
                                 
                                 <div class="d-flex flex-column align-items-center mb-3">
                                     <div class="h6 mb-1">{{$lead->firstname}} {{$lead->lastname}}</div>            
-                                    <div>
-                                        <span>{{$lead->gender}}</span>
+                                    <div class="text-muted">
+                                        <span>{{$lead->leadnumber}}</span>
                                     </div>                     
                                 </div>
 
                                 <div class="w-100 d-flex flex-row justify-content-between mb-3">
 
-                                    <form class="w-100" action="" method="POST">
+                                    <form class="w-100" action="{{route('leads.pipeline',$lead->id)}}" method="POST">
                                         @csrf 
                                         @method('POST')
-                                        <button type="submit" class="w-100 btn btn-primary btn-sm rounded-0">Pipeline</button>
+                                        <button type="submit" class="w-100 btn btn-primary btn-sm rounded-0" {{ $lead->isconverted() ? 'disabled' : '' }} >{{ $lead->isconverted() ? 'Converted' : 'Pipeline' }}</button>
                                     </form>
+
+                                    {{-- <form class="w-100" action="" method="POST">
+                                        @csrf 
+                                        @method('POST')
+                                        <button type="submit" class="w-100 btn btn-outline-primary btn-sm rounded-0">Follow</button>
+                                    </form> --}}
 
                                 </div>
 
@@ -82,7 +88,7 @@
                                                 @csrf 
                                                 <div class="row">
                                                     <div class="col-md-6 form-group mb-3">
-                                                        <input type="email" name="cmpemail" id="cmpemail" class="form-control form-control-sm border-0 rounded-0" placeholder="To:" value="" readonly />                                                        
+                                                        <input type="email" name="cmpemail" id="cmpemail" class="form-control form-control-sm border-0 rounded-0" placeholder="To:" value="{{$lead->email}}" readonly />                                                        
                                                     </div>
 
                                                     <div class="col-md-6 form-group mb-3">
@@ -127,15 +133,7 @@
 
                                 <div id="contenttab" class="tab-panel">
 
-                                    <p>{!! $lead->content !!}</p>
-
-                                    @if(!empty($lead->image)) 
-                                        <a href="{{asset($lead->image)}}" data-lightbox="image" data-title="{{$leave->title}}" />
-                                            <img src="{{asset($lead->image)}}" alt="{{$lead->id}}" class="img-thumbnail" width="100" height="100">    
-                                        </a>
-                                    @else 
-                                        <span>No Files</span>
-                                    @endif
+                                   
 
                                 </div>
             

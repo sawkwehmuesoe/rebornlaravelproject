@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
+use Illuminate\Support\Facade\DB;
 
 class Lead extends Model
 {
@@ -19,7 +21,7 @@ class Lead extends Model
         'region_id',
         'city_id',
         'user_id',
-        'coverted',
+        'converted',
         'student_id',
     ];
 
@@ -65,5 +67,57 @@ class Lead extends Model
         }
 
         return $newleadid;
+    }
+
+    function isconverted(){
+        return $this->converted === 1;
+    }
+
+    public function converttostudent(){
+        // student create 
+
+        $student = Student::create([
+             
+            'firstname'=>$this->firstname,
+            'lastname'=>$this->lastname,
+            'slug'=>Str::slug($this->leadnumber),
+            'gender_id'=>$this->gender_id,
+            'age'=>$this->age,
+            'email'=>$this->email,
+            'country_id'=>$this->country_id,
+            'region_id'=>$this->region_id,
+            'city_id'=>$this->city_id,
+            'user_id'=>$this->user_id,
+            'converted'=>$this->converted,
+            'student_id'=>$this->student_id,
+            'user_id'=>$this->user_id
+
+
+            // 'regnumber',
+            // 'image',           
+            // 'dob',           
+            // 'township_id',
+            // 'address',
+            // 'religion_id',
+            // 'nationalid',
+            // 'remark',
+            // 'status_id',
+        ]);
+
+        // student create empty phone  
+
+        StudentPhone::create([
+            'student_id' => $student->id,
+            'phone'=>null
+        ]);
+
+        // lead update 
+        $this->update([
+            'converted'=>true,
+            'student_id' => $student->id,
+        ]);
+
+        return true;
+
     }
 }

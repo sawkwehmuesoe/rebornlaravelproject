@@ -55,10 +55,14 @@
                                 <input type="checkbox" name="selectalls" id="selectalls" class="form-check-input selectalls" />
                             </th>
                             <th>No</th>
-                            <th>Title</th>
-                            <th>Content</th>                                                                               
-                            <th>Post ID</th>
-                            <th>Status</th>                            
+                            <th>Lead Number</th>
+                            <th>Name</th>                                                                                                                           
+                            <th>Gender</th>
+                            <th>Age</th>
+                            <th>Email</th>
+                            <th>Country</th>
+                            <th>Region</th>
+                            <th>City</th>
                             <th>By</th>
                             <th>Create at</th>
                             <th>Update at</th>
@@ -82,24 +86,15 @@
                                 {{-- 6 --}}
 
                                 <td>{{($leads->currentPage() - 1) * $leads->perPage() + $idx + 1}}</td>
-                                <td><a href="{{route('leads.show',$lead->id)}}">{{Str::limit($lead->title,30)}}</a></td>                        
-                                
-                                {{-- <td>{{ Str::limit($lead->content,20) }}</td> --}}
-                                {{-- <td>{!! Str::limit($lead->content,20) !!}</td> --}}
-                                <td>{{ Str::limit(strip_tags($lead->content), 20) }}</td>
-
-                                <td>
-                                    @php
-                                        $postids = json_decode($lead->post_id,true);
-                                        $postnames = collect($postids)->map(function($id) use ($posts){
-                                            return $posts[$id] ?? 'Unknow';
-                                        });
-                                    @endphp
-
-                                    {{$postnames->join(", ")}}
-                                </td>
-                                <td>{{$lead['status']['name']}}</td>
-                                <td>{{$lead['user']['name']}}</td>
+                                <td><a href="{{route('leads.show',$lead->id)}}">{{$lead->leadnumber}}</a></td>                        
+                                <td>{{$lead->firstname}}{{$lead->lastname}}</td>
+                                <td>{{$lead->gender['name']}}</td>
+                                <td>{{$lead->age}}</td>
+                                <td>{{$lead->email}}</td>
+                                <td>{{$lead->country['name']}}</td>
+                                <td>{{$lead->region['name']}}</td>
+                                <td>{{$lead->city['name']}}</td>
+                            <td>{{$lead->user['name']}}</td>
                                 <td>{{$lead->created_at->format('d M Y')}}</td>
                                 <td>{{$lead->updated_at->format('d M Y')}}</td>
                                 <td>

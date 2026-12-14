@@ -20,7 +20,7 @@ class LeadsController extends Controller
 {
     public function index(Request $request)
     {
-        $leads = Lead::all();        
+        $leads = Lead::paginate(20);        
         return view('leads.index',compact('leads'));
     }
 
@@ -86,10 +86,10 @@ class LeadsController extends Controller
     {
         $data['lead'] = Lead::findOrFail($id);
         $data['genders'] = Gender::where('status_id',3)->orderBy('name','asc')->get()->pluck('name','id');
-        $data['countries'] = Country::where('status_id',3)->orderBy('name','asc')->get();
-        $data['regions'] = Region::where('status_id',3)->orderBy('name','asc')->get();
-        $data['cities'] = City::where('status_id',3)->orderBy('name','asc')->get();
-        return view('leaves.create',$data);
+        $data['countries'] = Country::where('status_id',3)->orderBy('name','asc')->get()->pluck('name','id');
+        $data['regions'] = Region::where('status_id',3)->orderBy('name','asc')->get()->pluck('name','id');
+        $data['cities'] = City::where('status_id',3)->orderBy('name','asc')->get()->pluck('name','id');
+        return view('leads.edit',$data);
     }
 
     /**
@@ -134,9 +134,7 @@ class LeadsController extends Controller
     public function convertostudent($id){
         $lead = Lead::findOrFail($id);
 
-        $student = Student::create([
-
-        ]);
+        $lead->converttostudent();
 
         session()->flash('success',"Pipe Successfully");
         return redirect()->back();  

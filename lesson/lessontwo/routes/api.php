@@ -39,7 +39,7 @@ Route::apiResource('/contacts',ContactsController::class);
 Route::apiResource('/countries',CountriesController::class);
 Route::apiResource('/days',DaysController::class);
 Route::apiResource('/genders',GendersController::class);
-Route::apiResource('/leads',LeadsController::class);
+// Route::apiResource('/leads',LeadsController::class);
 Route::apiResource('/leaves',LeavesController::class);
 Route::apiResource('/paymenttypes',PaymentTypesController::class);
 Route::apiResource('/posts',PostsController::class);
