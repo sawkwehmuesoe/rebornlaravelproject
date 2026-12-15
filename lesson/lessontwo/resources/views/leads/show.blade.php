@@ -55,10 +55,50 @@
                                         <div class="col ps-3">
                                             <div class="row">
                                                 <div class="col">
-                                                    <h6>Tag</h6>
+                                                    <h6>Authorize</h6>
                                                 </div>
                                                 <div class="col-auto">
-                                                    
+                                                    <div>{{$lead['user']['name']}}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <div class="row g-0 mb-2">
+
+                                        <div class="col-auto">
+                                            <i class="fas fa-calendar-alt"></i>
+                                        </div>
+
+                                        <div class="col ps-3">
+                                            <div class="row">
+                                                <div class="col">
+                                                    <h6>Created</h6>
+                                                </div>
+                                                <div class="col-auto">
+                                                    <div>{{date('d M Y h:i:s A',strtotime($lead->created_at))}}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row g-0 mb-2">
+
+                                        <div class="col-auto">
+                                            <i class="fas fa-edit"></i>
+                                        </div>
+
+                                        <div class="col ps-3">
+                                            <div class="row">
+                                                <div class="col">
+                                                    <h6>Updated</h6>
+                                                </div>
+                                                <div class="col-auto">
+                                                    <div>{{date('d M Y h:i:s A',strtotime($lead->updated_at))}}</div>
                                                 </div>
                                             </div>
                                         </div>
@@ -125,16 +165,36 @@
                         <div class="card border-0 rounded-0 shadow mb-4">
                             <ul class="nav">
                                 <li class="nav-item">
-                                    <button type="button" class="tablinks" onclick="gettab(event,'contenttab')">Content</button>                                    
+                                    <button type="button" class="tablinks active" onclick="gettab(event,'follower')">Follower</button>                                    
+                                </li> 
+                                <li class="nav-item">
+                                    <button type="button" class="tablinks" onclick="gettab(event,'following')">Following</button>                                    
+                                </li>  
+                                <li class="nav-item">
+                                    <button type="button" class="tablinks" onclick="gettab(event,'liked')">Liked</button>                                    
                                 </li>                                                   
+                                <li class="nav-item">
+                                    <button type="button" class="tablinks" onclick="gettab(event,'remark')">Remark</button>                                    
+                                </li>  
                             </ul>
 
                             <div class="tab-content">
 
-                                <div id="contenttab" class="tab-panel">
-
-                                   
-
+                                <div id="follower" class="tab-panel">
+                                    <h6>Follower</h6>
+                                    <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry</p>
+                                </div>
+                                <div id="following" class="tab-panel">
+                                    <h6>Following</h6>
+                                    <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry</p>
+                                </div>
+                                <div id="liked" class="tab-panel">
+                                    <h6>Liked</h6>
+                                    <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry</p>
+                                </div>
+                                <div id="remark" class="tab-panel">
+                                    <h6>Remark</h6>
+                                    <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry</p>
                                 </div>
             
                             </div>

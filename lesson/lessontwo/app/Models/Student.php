@@ -61,4 +61,28 @@ class Student extends Model
     public function user(){
         return $this->belongsTo(User::class);
     }   
+
+    protected static function boot(){
+        parent::boot();
+
+        static::creating(function($student){
+            $student->regnumber = self::generateregnumber();
+        });
+    }
+
+    protected static function generateregnumber(){
+        
+        $lasteststudent = \DB::table('students')->orderBy('id','desc')->first();
+        $latestid = $lasteststudent ? $lasteststudent->id : 0;
+
+        $newstudentid = "WDF".str_pad($latestid+1,8,'0',STR_PAD_LEFT);
+
+        // +1 again and again if the new lead id is unique 
+        while(\DB::table('students')->where('regnumber',$newstudentid)->exists()){
+            $latestid++;
+            $newstudentid = "LD".str_pad($latestid,8,'0',STR_PAD_LEFT);
+        }
+
+        return $newstudentid;
+    }
 }

@@ -83,8 +83,9 @@
                                 {{-- 6 --}}
 
                                 <td>{{($students->currentPage() - 1) * $students->perPage() + $idx + 1}}</td>
-                                <td><a href="{{route('students.show',$student->id)}}">{{$student->regnumber}}</a></td>                                                    
-                                <td>{{ Str::limit($student->remark,20)}}</td>                        
+                                <td><a href="{{route('students.show',$student->id)}}">{{$student->regnumber}}</a></td>      
+                                <td>{{$student->firstname}} {{$student->lastname}}</td>                                              
+                                <td>{{ Str::limit($student->remark,10)}}</td>                        
                                 <td>{{$student['status']['name']}}</td>
                                 <td>{{$student['user']['name']}}</td>
                                 <td>{{$student->created_at->format('d M Y')}}</td>

@@ -3,10 +3,11 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
 use App\Models\Student;
-use App\Models\StudenPhone;
+use App\Models\StudentPhone;
 use App\Models\Country;
 use App\Models\Region;
 use App\Models\City;
@@ -18,7 +19,7 @@ class StudentsController extends Controller
 {
     public function index(Request $request)
     {
-        $students = Student::all();        
+        $students = Student::paginate(20);        
         return view('students.index',compact('students'));
     }
 
@@ -39,20 +40,32 @@ class StudentsController extends Controller
     {
         $request->validate([            
             'firstname'=>"required|string|max:100",
-            'lastname'=>"required|string|max:100",
+            'lastname'=>"string|max:100",
+            'gender_id'=>"required|exists:genders,id",
+            'age'=>"required|integer|min:14|max:45",
+            'email'=>"required|string|email|max:100|unique:leads,email",
+            'country_id'=>"required|exists:countries,id",
+            'region_id'=>"required|exists:regions,id",
+            'city_id'=>"required|exists:cities,id",
             'remark'=>"string|max:1000",
         ]);
 
         $user = Auth::user();
         $user_id = $user->id;
 
-        $student = new Student();
+        $student = new Student();    
         $student->firstname = $request['firstname'];
         $student->lastname = $request['lastname'];
         $student->slug = Str::slug($request['firstname']);
         $student->gender_id = $request['gender_id'];
-        $student->remark = $request['remark'];    
+        $student->age = $request['age'];
+        $student->email = $request['email'];
+        $student->country_id = $request['country_id'];
+        $student->region_id = $request['region_id']; 
+        $student->city_id = $request['city_id'];        
+        $student->remark = $request['remark'];  
         $student->user_id = $user_id;
+
 
         $student->save();
 
@@ -68,7 +81,7 @@ class StudentsController extends Controller
                     'phone' => $phone
                 ];
 
-                StudenPhone::insert($phonedatas);
+                StudentPhone::insert($phonedatas);
 
             } 
 

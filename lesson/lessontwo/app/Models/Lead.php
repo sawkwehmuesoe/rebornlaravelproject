@@ -49,11 +49,11 @@ class Lead extends Model
         parent::boot();
 
         static::creating(function($lead){
-            $lead->leadnumber = self::generateleadid();
+            $lead->leadnumber = self::generateleadnumber();
         });
     }
 
-    protected static function generateleadid(){
+    protected static function generateleadnumber(){
         
         $lastestlead = \DB::table('leads')->orderBy('id','desc')->first();
         $latestid = $lastestlead ? $lastestlead->id : 0;
