@@ -20,7 +20,18 @@ class LeadsController extends Controller
 {
     public function index(Request $request)
     {
-        $leads = Lead::paginate(20);        
+        // $leads = Lead::paginate(20);        
+
+        $namefilter = $request['namefilter'];
+
+        $query = Lead::query();
+
+        if($namefilter){
+            $query->where('leadnumber','like','%'.$namefilter.'%');
+        }
+
+        $leads = $query->paginate(5)->appends($request->except('page'));
+
         return view('leads.index',compact('leads'));
     }
 

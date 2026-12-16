@@ -8,7 +8,7 @@
 
             <div class="col-md-12">
                 <a href="javascript:void(0);" id="btn-back" class="btn btn-secondary btn-sm rounded-0">Back</a>
-                <a href="{{route('leads.index')}}" class="btn btn-secondary btn-sm rounded-0">Close</a>
+                <a href="{{route('students.index')}}" class="btn btn-secondary btn-sm rounded-0">Close</a>
             </div>
         
             <hr/>
@@ -23,19 +23,19 @@
                             <div class="card-body">
                                 
                                 <div class="d-flex flex-column align-items-center mb-3">
-                                    <div class="h6 mb-1">{{$lead->firstname}} {{$lead->lastname}}</div>            
-                                    <div>
-                                        <span>{{$lead->gender}}</span>
+                                    <div class="h6 mb-1">{{$student->firstname}} {{$student->lastname}}</div>            
+                                    <div class="text-muted">
+                                        <span>{{$student->regnumber}}</span>
                                     </div>                     
                                 </div>
 
                                 <div class="w-100 d-flex flex-row justify-content-between mb-3">
 
-                                    <form class="w-100" action="" method="POST">
+                                    {{-- <form class="w-100" action="" method="POST">
                                         @csrf 
                                         @method('POST')
-                                        <button type="submit" class="w-100 btn btn-primary btn-sm rounded-0">Pipeline</button>
-                                    </form>
+                                        <button type="submit" class="w-100 btn btn-outline-primary btn-sm rounded-0">Follow</button>
+                                    </form> --}}
 
                                 </div>
 
@@ -49,15 +49,97 @@
                                         <div class="col ps-3">
                                             <div class="row">
                                                 <div class="col">
-                                                    <h6>Tag</h6>
+                                                    <h6>Status</h6>
                                                 </div>
                                                 <div class="col-auto">
-                                                    
+                                                    <div>{{$student['status']['name']}}</div>
                                                 </div>
                                             </div>
                                         </div>
 
                                     </div>
+
+                                    <div class="row g-0 mb-2">
+
+                                        <div class="col-auto">
+                                            <i class="fas fa-user"></i>
+                                        </div>
+
+                                        <div class="col ps-3">
+                                            <div class="row">
+                                                <div class="col">
+                                                    <h6>Authorize</h6>
+                                                </div>
+                                                <div class="col-auto">
+                                                    <div>{{$student['user']['name']}}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row g-0 mb-2">
+
+                                        <div class="col-auto">
+                                            <i class="fas fa-calendar-alt"></i>
+                                        </div>
+
+                                        <div class="col ps-3">
+                                            <div class="row">
+                                                <div class="col">
+                                                    <h6>Created</h6>
+                                                </div>
+                                                <div class="col-auto">
+                                                    <div>{{date('d M Y h:i:s A',strtotime($student->created_at))}}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row g-0 mb-2">
+
+                                        <div class="col-auto">
+                                            <i class="fas fa-edit"></i>
+                                        </div>
+
+                                        <div class="col ps-3">
+                                            <div class="row">
+                                                <div class="col">
+                                                    <h6>Updated</h6>
+                                                </div>
+                                                <div class="col-auto">
+                                                    <div>{{date('d M Y h:i:s A',strtotime($student->updated_at))}}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+
+                                    <p>Personal Info</p>
+
+                                    <div class="row g-0 mb-2">
+
+                                        <div class="col-auto">
+                                            <i class="fas fa-eye"></i>
+                                        </div>
+
+                                        <div class="col ps-3">
+                                            <div class="row">
+                                                <div class="col">
+                                                    <h6>View Count</h6>
+                                                </div>
+                                                <div class="col-auto">
+                                                    <div>comming soon</div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                   
                                 </div>
                                 
                             </div>
@@ -78,11 +160,11 @@
                                     <h1 class="acctitle active">Email</h1>
                                     <div class="acccontent">
                                         <div class="col-md-12 py-3">
-                                            <form action="" method="POST" class="px-3">
+                                            <form action="{{route('students.mailbox')}}" method="POST" class="px-3">
                                                 @csrf 
                                                 <div class="row">
                                                     <div class="col-md-6 form-group mb-3">
-                                                        <input type="email" name="cmpemail" id="cmpemail" class="form-control form-control-sm border-0 rounded-0" placeholder="To:" value="" readonly />                                                        
+                                                        <input type="email" name="cmpemail" id="cmpemail" class="form-control form-control-sm border-0 rounded-0" placeholder="To:" value="{{$student->email}}" readonly />                                                        
                                                     </div>
 
                                                     <div class="col-md-6 form-group mb-3">
@@ -119,24 +201,36 @@
                         <div class="card border-0 rounded-0 shadow mb-4">
                             <ul class="nav">
                                 <li class="nav-item">
-                                    <button type="button" class="tablinks" onclick="gettab(event,'contenttab')">Content</button>                                    
+                                    <button type="button" class="tablinks active" onclick="gettab(event,'follower')">Follower</button>                                    
+                                </li> 
+                                <li class="nav-item">
+                                    <button type="button" class="tablinks" onclick="gettab(event,'following')">Following</button>                                    
+                                </li>  
+                                <li class="nav-item">
+                                    <button type="button" class="tablinks" onclick="gettab(event,'liked')">Liked</button>                                    
                                 </li>                                                   
+                                <li class="nav-item">
+                                    <button type="button" class="tablinks" onclick="gettab(event,'remark')">Remark</button>                                    
+                                </li>  
                             </ul>
 
                             <div class="tab-content">
 
-                                <div id="contenttab" class="tab-panel">
-
-                                    <p>{!! $lead->content !!}</p>
-
-                                    @if(!empty($lead->image)) 
-                                        <a href="{{asset($lead->image)}}" data-lightbox="image" data-title="{{$leave->title}}" />
-                                            <img src="{{asset($lead->image)}}" alt="{{$lead->id}}" class="img-thumbnail" width="100" height="100">    
-                                        </a>
-                                    @else 
-                                        <span>No Files</span>
-                                    @endif
-
+                                <div id="follower" class="tab-panel">
+                                    <h6>Follower</h6>
+                                    <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry</p>
+                                </div>
+                                <div id="following" class="tab-panel">
+                                    <h6>Following</h6>
+                                    <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry</p>
+                                </div>
+                                <div id="liked" class="tab-panel">
+                                    <h6>Liked</h6>
+                                    <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry</p>
+                                </div>
+                                <div id="remark" class="tab-panel">
+                                    <h6>Remark</h6>
+                                    <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry</p>
                                 </div>
             
                             </div>

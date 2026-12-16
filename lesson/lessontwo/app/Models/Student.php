@@ -60,7 +60,11 @@ class Student extends Model
 
     public function user(){
         return $this->belongsTo(User::class);
-    }   
+    }
+    
+    public function studentphones(){
+        return $this->hasMany(StudentPhone::class);
+    }
 
     protected static function boot(){
         parent::boot();
@@ -85,4 +89,60 @@ class Student extends Model
 
         return $newstudentid;
     }
+
+    public function calculateProfileScore(){
+
+        $fields = [
+            'firstname',
+            'lastname',            
+            'dob',
+            'gender_id',
+            'age',
+            'email',
+            'country_id',
+            'region_id',
+            'city_id',
+            'township_id',
+            'address',
+            'religion_id',
+            'nationalid',
+            'profile_score'
+        ];
+
+        $score = 0;
+
+        foreach($fields as $field){
+            if(!empty($this->$field)){
+                $score += 10;
+            }
+        }
+
+
+        $phonescores = $this->studentphones()->count();
+
+        if($phonescores > 0){
+            $phonescores = $phonescores * 10; // 30 score
+        }
+
+        $score = $this->convertScoreToPercentage(160,$score+$phonescores);
+
+        // save  
+
+        $this->profile_score = $score;
+
+        return true;
+
+    }
+
+
+    public function convertScoreToPercentage($maxscore,$score){
+        $percentage = ($score/$maxscore) * 100;
+        return $percentage;
+    }
+
+    public function isProfileLocked(){
+        return $this->profile_score === 100;
+    }
+
+    
 }

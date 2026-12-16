@@ -23,6 +23,7 @@ use App\Http\Controllers\RolesController;
 use App\Http\Controllers\StagesController;
 use App\Http\Controllers\StatusesController;
 use App\Http\Controllers\StudentsController;
+use App\Http\Controllers\StudentPhonesController;
 use App\Http\Controllers\TagsController;
 use App\Http\Controllers\TownshipsController;
 use App\Http\Controllers\TypesController;
@@ -109,7 +110,8 @@ Route::middleware('auth')->group(function () {
     Route::resource('/students',StudentsController::class);   
     Route::delete('studentsbulkdeletes',[StudentsController::class,'bulkdeletes'])->name('students.bulkdeletes');
     Route::post('/compose/mailbox',[StudentsController::class,'mailbox'])->name('students.mailbox');
-    Route::post('/students/quicksearch',[StudentsController::class,'quicksearch'])->name('students.quicksearch');    
+    Route::post('/students/quicksearch',[StudentsController::class,'quicksearch'])->name('students.quicksearch'); 
+    Route::get('/studentphones/delete/{id}',[StudentPhonesController::class,'destroy'])->name("studentphones.delete");
 
     Route::resource('/townships',TownshipsController::class);
     Route::delete('townshipsbulkdeltes',[TownshipsController::class,'bulkdeletes'])->name('townships.bulkdeletes');

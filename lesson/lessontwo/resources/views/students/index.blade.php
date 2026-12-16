@@ -29,7 +29,9 @@
                                     <div class="form-group">
                                         <select name="statusfilter" id="statusfilter" class="form-select form-select-sm rounded-0">
                                             <option selected disabled>Choose Status</option>
-                                            
+                                                @foreach ($statuses as $status)
+                                                    <option value="{{$status->id}}" {{request('statusfilter') == $status->id ? 'selected' : ""}}>{{$status->name}}</option>
+                                                @endforeach
                                         </select>
                                     </div>
                                 </div>
@@ -105,7 +107,7 @@
 
                 {{-- {{$students->links()}} --}}
                 {{-- {{$students->links('pagination::bootstrap-4')}} --}}
-                {{-- {{$students->links('pagination::bootstrap-5')}} --}}
+                {{$students->links('pagination::bootstrap-5')}}
             </div>
         </div>
         
@@ -137,6 +139,67 @@
 
             });
             // Single Delete 
+
+            // Bulk Delete 
+            $("#bulkdelete-btn").hide();
+            $('#selectalls').click(function(){
+                $('.singlechecks').prop('checked',$(this).prop('checked'));
+                togglebulkdeletebtn();
+            });
+
+            $(document).on('change','.singlechecks',function(){
+                togglebulkdeletebtn();
+            });
+
+            function togglebulkdeletebtn(){
+                let selectedcount = $(".singlechecks:checked").length;
+                console.log(selectedcount);
+
+                if(selectedcount > 0){
+                    $("#bulkdelete-btn").show();
+                }else{
+                    $("#bulkdelete-btn").hide();
+                }
+            }
+
+            $("#bulkdelete-btn").click(function(){
+
+                let getselectedids = [];
+
+                $("input:checkbox[name='singlechecks']:checked").each(function(){
+                    getselectedids.push($(this).val());
+                });
+
+                // console.log(getselectedids);
+
+                $.ajax({
+                    url:"{{route('categories.bulkdeletes')}}",
+                    type:"DELETE",
+                    dataType:"json",
+                    data:{
+                        selectedids:getselectedids,
+                        _token:'{{csrf_token()}}'
+                    },
+                    success:function(response){
+                        console.log(response);
+
+                        if(response){
+                            // ui remove 
+
+                            $.each(getselectedids,function(key,val){
+                                $(`#delete_${val}`).remove();
+                            });
+                        }
+
+                    },
+                    error:function(response){
+                        console.log("Error : ",response);
+                    }
+                })
+
+            });
+
+            // Bulk Delete
 
 
         });
