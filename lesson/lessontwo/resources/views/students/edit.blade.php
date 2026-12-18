@@ -28,7 +28,7 @@
                                     <select name="gender_id" id="gender_id" class="form-control form-control-sm rounded-0" >                                        
 
                                         @foreach($genders as $gender)
-                                            <option value="{{$gender['id']}}" {{  $id == old('gender_id',$student->gender_id) ? 'selected' : '' }} >{{$gender['name']}}</option>
+                                            <option value="{{$gender['id']}}" {{  $gender['id'] == old('gender_id',$student->gender_id) ? 'selected' : '' }} >{{$gender['name']}}</option>
                                         @endforeach
 
                                     </select>
@@ -76,10 +76,26 @@
 
                                 <div id="multiphone" class="col-md-3 form-group mb-3 editpage">
                                     <label for="phone">Phone <span class="text-danger">*</span></label>
-                                    <div class="input-group phonelimit">
-                                        <input type="text" name="phone[]" id="phone" class="form-control form-control-sm rounded-0 phone" placeholder="Enter Mobile Number" value="{{old('phone')}}" />
-                                        <span id="addphone" class="input-group-text" style="font-size:10px;cursor:pointer"><i class="fas fa-plus-circle"></i></span>
-                                    </div>                                   
+
+                                    @foreach($studentphones as $idx=>$studentphone)
+
+                                        <input type="hidden" name="studentphoneid[]" id="studentphoneid" value="{{$studentphone->id}}"  >
+
+                                        <div class="input-group phonelimit">
+                                            <input type="text" name="phone[]" id="phone{{$idx}}" class="form-control form-control-sm rounded-0 phone" placeholder="Enter Mobile Number" value="{{old('phone',$studentphone->phone)}}" />
+
+                                            @if($studentphones->count() > 1)
+                                                <a href="{{route('studentphones.delete',$studentphone->id)}}" class="input-group-text">
+                                                    <span id="removephone" style="font-size:10px;color:red;cursor:pointer;"><i class="fas fa-minus-circle"></i></span>
+                                                </a>
+                                            @endif
+
+                                            <span id="addphone" class="input-group-text" style="font-size:10px;cursor:pointer"><i class="fas fa-plus-circle"></i></span>
+                                        </div> 
+
+                                    @endforeach
+
+                                                                      
                                 </div>
 
                                 <div class="col-md-12 form-group mb-3">
@@ -147,6 +163,49 @@
 
 
         $(document).ready(function(){
+
+            // Start Add or Remove Phone ( for createpage / editpage )
+
+            // Note :: do not forget to put multiphone , createpage  or editpage , phone
+
+            $(document).on('click','#addphone',function(){
+                addnewinput();
+            });
+
+            function addnewinput(){
+                const maxnumber = 3;
+                let getphonelimit = $('.phonelimit').length;
+
+                let newinput;
+
+                if(getphonelimit < maxnumber){
+                    if($('#multiphone').hasClass('createpage')){
+                        newinput = `
+                                    <div class="input-group phonelimit">
+                                        <input type="text" name="phone[]" id="phone" class="form-control form-control-sm rounded-0 phone" placeholder="Enter Mobile Number" value="{{old('phone')}}" />
+                                        <span class="input-group-text removephone" style="font-size:10px;cursor:pointer;color:red"><i class="fas fa-minus-circle"></i></span>
+                                    </div>
+                                `;
+                        $("#multiphone").append(newinput);
+                    }else if($('#multiphone').hasClass('editpage')){
+                        newinput = `
+                                    <div class="input-group phonelimit">
+                                        <input type="text" name="newphone[]" id="newphone" class="form-control form-control-sm rounded-0 phone" placeholder="Enter Mobile Number" value="{{old('newphone')}}" />
+                                        <span class="input-group-text removephone" style="font-size:10px;cursor:pointer;color:red;"><i class="fas fa-minus-circle"></i></span>
+                                    </div>
+                                `;
+                        $("#multiphone").append(newinput);
+                    }
+                }
+            }
+
+            // remove ui for new input 
+
+            $(document).on('click','.removephone',function(){
+                $(this).parent().remove();
+            })
+
+            // End Add or Remove Phone ( for createpage / editpage )
            
             $("#content").summernote({
                 placeholder:'Say Somethings...',

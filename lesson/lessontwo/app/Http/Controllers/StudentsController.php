@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 
 use App\Models\Student;
@@ -130,11 +131,11 @@ class StudentsController extends Controller
         $data['student'] = Student::findOrFail($id);
         $data['studentphones'] = StudentPhone::where('student_id',$id)->get();
 
-        $data['genders'] = Gender::where('status_id',3)->orderBy('name','asc')->get()->pluck('name','id');
+        $data['genders'] = Gender::where('status_id',3)->orderBy('name','asc')->get();
         $data['countries'] = Country::where('status_id',3)->orderBy('name','asc')->get();
         $data['regions'] = Region::where('status_id',3)->orderBy('name','asc')->get();
         $data['cities'] = City::where('status_id',3)->orderBy('name','asc')->get();
-        return view('leaves.edit',$data);
+        return view('students.edit',$data);
     }
 
     /**
@@ -172,26 +173,84 @@ class StudentsController extends Controller
 
         // Handling Sudent Phone Update or Create 
         // for create new phone 
-        if($request->has('nerphone')){
+        if($request->has('newphone')){
             $newphones = $request->newphone;
 
-            foreach($newphones as $newphone){
-                $newphonedatas = [
-                    'student_id'=>$student['id'],
-                    'phone'=> $newphone
-                ];
+            
 
-                StudentPhone::create($newphonedatas);
+            foreach($newphones as $newphone){
+                if(!empty(trim($newphone))){
+                    $newphonedatas = [
+                        'student_id'=>$student['id'],
+                        'phone'=> $newphone
+                    ];
+
+                    StudentPhone::create($newphonedatas);
+                }
             }
         }
 
         // for update existing phone 
-        if($request->has('phone')){
-             
+        if($request->has('phone') && $request->has('studentphoneid')){
+            foreach($request->phone as $key=>$phone){
+                if(!empty(trim($phone)) && isset($request->studentphoneid[$key])){
+                    $getphoneid = $request->studentphoneid[$key];
+                    StudentPhone::findOrFail($getphoneid)->update([
+                        'phone'=>$phone
+                    ]);
+                }
+            }
         }
+
+
+        // Recalculate Profile Score 
+        $student->calculateProfileScore();
             
         session()->flash("success","Update Successfully");
         return redirect(route('students.index'));
+    }
+
+
+    public function updateprofilepicture(Request $request,$id){
+
+        $request->validate([
+            'image' => 'required|image|mimes:jpg,jpeg,png,gif|max:1024',
+           
+        ]);
+
+        $user = Auth::user();
+        $user_id = $user->id;
+
+        $student = Student::findOrFail($id);
+
+        // Remove Old Single Image 
+        if($request->hasFile('image')){
+            $path = $student->image;
+
+            if(File::exists($path)){
+                File::delete($path);
+            }
+        }
+
+        // Single Image Upload 
+
+        if(file_exists($request['image'])){
+            $file = $request['image'];
+            // dd($file);
+            $fname = $file->getClientOriginalName();
+            // dd($fname);
+            $imagenewname = uniqid($user_id).$user_id.$fname;
+            // dd($imagenewname);
+            $file->move(public_path('assets/img/profiles/'),$imagenewname);
+
+            $filepath = 'assets/img/profiles/'.$imagenewname;
+            $student->image = $filepath;
+        }
+
+        $student->save();
+        return redirect()->back()->with("success","Uploaded Successfully");
+      
+
     }
 
     public function mailbox(Request $request){

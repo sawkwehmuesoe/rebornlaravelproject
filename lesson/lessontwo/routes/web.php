@@ -111,6 +111,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('studentsbulkdeletes',[StudentsController::class,'bulkdeletes'])->name('students.bulkdeletes');
     Route::post('/compose/mailbox',[StudentsController::class,'mailbox'])->name('students.mailbox');
     Route::post('/students/quicksearch',[StudentsController::class,'quicksearch'])->name('students.quicksearch'); 
+    Route::put('/studentphones/{id}/profilepicture',[StudentsController::class,'updateprofilepicture'])->name("students.updateprofilepicture");
     Route::get('/studentphones/delete/{id}',[StudentPhonesController::class,'destroy'])->name("studentphones.delete");
 
     Route::resource('/townships',TownshipsController::class);

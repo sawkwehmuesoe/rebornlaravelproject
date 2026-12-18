@@ -15,7 +15,7 @@ class StudentPhonesController extends Controller
         $student = $studentphone->student; 
 
         // check if the profile is locked 
-        if($student->isProfilesLocked()){
+        if($student->isProfileLocked()){
             return redirect()->back()->with("error","Profile locked. Please contact to admin");
         }
 

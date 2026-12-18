@@ -65,6 +65,7 @@
                             <th>Country</th>
                             <th>Region</th>
                             <th>City</th>
+                            <th>Pipe</th>
                             <th>By</th>
                             <th>Create at</th>
                             <th>Update at</th>
@@ -96,6 +97,7 @@
                                 <td>{{$lead->country['name']}}</td>
                                 <td>{{$lead->region['name']}}</td>
                                 <td>{{$lead->city['name']}}</td>
+                                <td><span class="badge {{$lead->converted ? 'bg-success' : 'bg-danger'}}">Pipe</span></td>
                                 <td>{{$lead->user['name']}}</td>
                                 <td>{{$lead->created_at->format('d M Y')}}</td>
                                 <td>{{$lead->updated_at->format('d M Y')}}</td>

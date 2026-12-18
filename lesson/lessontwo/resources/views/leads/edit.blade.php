@@ -74,10 +74,14 @@
                                     </select>
                                 </div> 
 
+                                @if($lead->isconverted())
+                                    <small>This lead have already been converteed to a student. Editing is disabled.</small>
+                                @endif
+
 
                                 <div class="col-md-12 d-flex justify-content-end">                            
                                     <a href="{{route('leads.index')}}" class="btn btn-secondary btn-sm rounded-0">Cancel</a>
-                                    <button type="submit" class="btn btn-primary btn-sm rounded-0 ms-3" >Submit</button>
+                                    <button type="submit" class="btn btn-primary btn-sm rounded-0 ms-3">Submit</button>
                                 </div>
 
                     </div>

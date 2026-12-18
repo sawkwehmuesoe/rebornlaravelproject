@@ -111,10 +111,17 @@ class Student extends Model
 
         $score = 0;
 
+
+
         foreach($fields as $field){
             if(!empty($this->$field)){
                 $score += 10;
             }
+        }
+
+        // profile picture uploaded 
+        if($this->hasprofilepicture()){
+            $score += 10; // 10 score
         }
 
 
@@ -124,14 +131,19 @@ class Student extends Model
             $phonescores = $phonescores * 10; // 30 score
         }
 
-        $score = $this->convertScoreToPercentage(160,$score+$phonescores);
+        $score = $this->convertScoreToPercentage(170,$score+$phonescores);
 
         // save  
 
         $this->profile_score = $score;
+        $this->save();
 
         return true;
 
+    }
+
+    public function hasprofilepicture(){
+        return !empty($this->image); 
     }
 
 
