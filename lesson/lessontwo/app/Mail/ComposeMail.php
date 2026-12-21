@@ -76,3 +76,5 @@ class ComposeMail extends Mailable
         return [];
     }
 }
+
+// php artisan make:mail ComposeMail

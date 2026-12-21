@@ -15,6 +15,7 @@ use App\Http\Controllers\DaysController;
 use App\Http\Controllers\GendersController;
 use App\Http\Controllers\LeadsController;
 use App\Http\Controllers\LeavesController;
+use App\Http\Controllers\OtpsController;
 use App\Http\Controllers\PostsController;
 use App\Http\Controllers\PaymentTypesController;
 use App\Http\Controllers\RegionsController;
@@ -94,6 +95,9 @@ Route::middleware('auth')->group(function () {
 
     Route::resource('genders',GendersController::class);
     Route::delete('gendersbulkdeletes',[GendersController::class,'bulkdeletes'])->name('genders.bulkdeletes');
+
+    Route::post('generateotps',[OtpsController::class,'generate']);
+    Route::post('verifyotps',[OtpsController::class,'verify']);
 
     Route::resource('paymenttypes',PaymentTypesController::class);
     Route::delete('paymenttypesbulkdeletes',[PaymentTypesController::class,'bulkdeletes'])->name('paymenttypes.bulkdeletes');

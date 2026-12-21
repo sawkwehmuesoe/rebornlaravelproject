@@ -58,3 +58,6 @@ class ComposeMailJob implements ShouldQueue
         // Mail::to($datas["to"])->cc("admin@dlt.com")->bcc("info@dlt.com")->send(new ComposeMail($$this->$datas));
     }
 }
+
+
+//  php artisan make:job ComposeMailJob
