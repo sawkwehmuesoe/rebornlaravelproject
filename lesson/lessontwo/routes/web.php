@@ -8,6 +8,7 @@ use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\AnnouncementsController;
 use App\Http\Controllers\CategoriesController;
 use App\Http\Controllers\CitiesController;
+use App\Http\Controllers\ComposeMailController;
 use App\Http\Controllers\ContactsController;
 use App\Http\Controllers\CountriesController;
 use App\Http\Controllers\DaysController;
@@ -50,6 +51,8 @@ Route::middleware('auth')->group(function () {
 
     Route::resource('/announcements',AnnouncementsController::class);
     Route::delete('announcementsbulkdeletes',[AnnouncementsController::class,'bulkdeletes'])->name('announcements.bulkdeletes');
+
+    Route::post("compose/mail",[ComposeMailController::class,'mail'])->name('compose.mail');
 
     Route::resource('contacts',ContactsController::class);
     Route::delete('contactsbulkdeletes',[ContactsController::class,'bulkdeletes'])->name("contacts.bulkdeletes");
@@ -108,8 +111,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('stages',[StagesController::class,'bulkdeletes'])->name('stages.bulkdeletes');
 
     Route::resource('/students',StudentsController::class);   
-    Route::delete('studentsbulkdeletes',[StudentsController::class,'bulkdeletes'])->name('students.bulkdeletes');
-    Route::post('/compose/mailbox',[StudentsController::class,'mailbox'])->name('students.mailbox');
+    Route::delete('studentsbulkdeletes',[StudentsController::class,'bulkdeletes'])->name('students.bulkdeletes');    
     Route::post('/students/quicksearch',[StudentsController::class,'quicksearch'])->name('students.quicksearch'); 
     Route::put('/studentphones/{id}/profilepicture',[StudentsController::class,'updateprofilepicture'])->name("students.updateprofilepicture");
     Route::get('/studentphones/delete/{id}',[StudentPhonesController::class,'destroy'])->name("studentphones.delete");

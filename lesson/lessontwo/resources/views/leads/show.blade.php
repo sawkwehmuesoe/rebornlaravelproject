@@ -124,7 +124,7 @@
                                     <h1 class="acctitle active">Email</h1>
                                     <div class="acccontent">
                                         <div class="col-md-12 py-3">
-                                            <form action="" method="POST" class="px-3">
+                                            <form action="{{route('compose.mail')}}" method="POST" class="px-3">
                                                 @csrf 
                                                 <div class="row">
                                                     <div class="col-md-6 form-group mb-3">

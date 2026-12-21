@@ -1,0 +1,41 @@
+=> Sending Email with Queue & Jobs 
+
+Set Up Mail Config 
+l10gmailconfig.txt 
+
+2. Create a Mailable Class (app/Mail/ComposeMail.php)
+php artisan make:mail ComposeMail 
+
+3. Create Email Template
+resources/views/emails/composemail.blade.php 
+
+4. (Option) Create Job for Queued Email (app/Jobs/ComposeMailJob.php)
+
+	(i) php artisan queue:table  
+		php artisan migrate
+
+	(ii) php artisan make:job ComposeMailJob
+
+php artisan make:job ComposeMailJob 
+
+5. Edit app/Jobs/ComposeMailJob.php 
+
+	use Illuminate\Contracts\Queue\ShouldQueue;
+
+	class ComposeMailJob implements ShouldQueue{
+		.....
+	}
+
+6. Config .env 
+QUEUE_CONNECTION=database
+
+
+7. Dispatch Email Job 
+	eg. controller 
+		php artisan make:controller ComposeMailController
+	eg. web 
+		Route::post("compose/mail",[ComposeMailController::class,'mail'])->name('compose.mail');
+
+8. Run Queue Worker 
+php artisan queue:work
+
