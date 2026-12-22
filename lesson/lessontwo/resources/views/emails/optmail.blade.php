@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title>{!! $datas['subject'] !!}</title>
+        <title>OTP Code</title>
         <style type="text/css">
 
             body{
@@ -35,9 +35,9 @@
             <div class="card">
                 <div class="card-body">
                     <span>Enter this verification code on your device.</span>
-                    <h2>{{ $datas["content"] }}</h2>
+                    <h2>{{ $otp }}</h2>
 
-                    <b>This one-time code expires in 5 minutes</b>
+                    <b>This one-time code expires in 1 minutes</b>
                     <br/>
                     <span>Don't share it with anyone. We will never call or text you for this code.</span>
                 </div>

@@ -14,11 +14,11 @@ class OtpMail extends Mailable
 {
     use Queueable, SerializesModels;
 
-    protected $datas;
+    protected $otp;
    
-    public function __construct($datas)
+    public function __construct($otp)
     {
-        $this->datas = $datas;
+        $this->otp = $otp;
     }
 
     /**
@@ -27,7 +27,7 @@ class OtpMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: $this->datas["subject"],
+            subject: "OTP Verification Code",
         );
     }
 

@@ -20,7 +20,7 @@ class OtpsController extends Controller
         $userid = Auth::id();
         $getotp = $this->otpservice->generateotp($userid);
 
-        return true;
+        return response()->json(["message"=>"OTP generated successfully","otp"=>$getotp]);
 
     }
 
@@ -28,12 +28,12 @@ class OtpsController extends Controller
         $userid = $request->input("otpuser_id");
         $otp = $request->input("otpcode");
 
-        $this->otpservice->verfiyotp($userid,$otp);
+        $isvalidotp = $this->otpservice->verfiyotp($userid,$otp);
 
         if($isvalidotp){
-            return true;
+            return response()->json(["message"=>"Valid OTP"]);
         }else{
-            return false;
+            return response()->json(["message"=>"Invalid OTP"],400);
         }
     }
 }

@@ -11,17 +11,19 @@ use App\Mail\OtpMail;
 class OtpMailJob implements ShouldQueue
 {
     use Queueable;
+ 
+    protected $to;
+    protected $otp;
 
-    protected $datas;
-
-    public function __construct($datas)
+    public function __construct($to,$otp)
     {
-        $this->datas = $datas;
+        $this->to = $to;
+        $this->otp = $otp;
     }
 
     public function handle(): void
     {
-        Mail::to($this->datas["to"])->send(new OtpMail($this->datas));
+        Mail::to($this->to)->send(new OtpMail($this->otp));
     }
 }
 
