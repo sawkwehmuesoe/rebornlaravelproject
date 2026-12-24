@@ -7,6 +7,7 @@ use App\Http\Controllers\Auth\RegisteredUserController;
 
 use App\Http\Controllers\AnnouncementsController;
 use App\Http\Controllers\AttcodeGeneratorsController;
+use App\Http\Controllers\AttendancesController;
 use App\Http\Controllers\CategoriesController;
 use App\Http\Controllers\CitiesController;
 use App\Http\Controllers\ComposeMailController;
@@ -57,6 +58,9 @@ Route::middleware('auth')->group(function () {
     Route::resource('/attcodegenerators',AttcodeGeneratorsController::class);
     Route::delete('/attcodegeneratorsbulkdeletes',[AttcodeGeneratorsController::class,'bulkdeletes'])->name("attcodegenerators.bulkdeletes");
     Route::get('/attcodegeneratorsstatus', [AttcodeGeneratorsController::class, 'changestatus']);
+
+    Route::resource('/attendances',AttendancesController::class);
+    Route::delete('attendancesbulkdeletes',[AttendancesController::class,'bulkdeletes'])->name('attendances.bulkdeletes');
 
     Route::post("compose/mail",[ComposeMailController::class,'mail'])->name('compose.mail');
 
