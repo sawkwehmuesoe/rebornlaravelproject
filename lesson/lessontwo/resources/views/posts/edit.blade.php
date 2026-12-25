@@ -6,7 +6,7 @@
 
         <div class="container-fluid">
             <div class="col-md-12">
-                <form action="{{route('leaves.update',$leave->id)}}" method="POST" enctype="multipart/form-data">
+                <form action="{{route('posts.update',$post->id)}}" method="POST" enctype="multipart/form-data">
                     @csrf
                     @method('PUT')
 
@@ -18,24 +18,14 @@
                                 <div class="col-md-12 form-group">
                                     <label for="image" class="gallery">
 
-                                        @if($leave->image)
-                                            <img src="{{asset($leave->image)}}" alt="{{$leave->slug}}" class="img-thumbnail" width="100" height="100">
+                                        @if(!empty($post->image))
+                                            <img src="{{asset($post->image)}}" alt="{{$post->id}}" class="img-thumbnail" width="100" height="100">                                                                                 
                                         @else
-                                            <span>Choose Images</span>
+                                            <span>Choose Image</span>
                                         @endif
 
                                     </label>
-                                    <input type="file" name="image" id="image" class="form-control form-control-sm rounded-0" hidden />
-                                </div>
-
-                                <div class="col-md-6 form-group">
-                                    <label for="startdate">Start Date <span class="text-danger">*</span></label>
-                                    <input type="date" name="startdate" id="startdate" class="form-control form-control-sm rounded-0" value="{{old('startdate',$leave->startdate)}}" />
-                                </div>
-
-                                <div class="col-md-6 form-group">
-                                    <label for="enddate">End Date <span class="text-danger">*</span></label>
-                                    <input type="date" name="enddate" id="enddate" class="form-control form-control-sm rounded-0" value="{{old('enddate',$leave->enddate)}}"/>
+                                    <input type="file" name="image" id="image" class="form-control form-control-sm rounded-0" multiple hidden />
                                 </div>
 
                             </div>
@@ -46,42 +36,27 @@
 
                                 <div class="col-md-12 form-group mb-3">
                                     <label for="title">Title <span class="text-danger">*</span></label>
-                                    <input type="text" name="title" id="title" class="form-control form-control-sm rounded-0" placeholder="Enter Title" value="{{old('title',$leave->title)}}"" />
+                                    <input type="text" name="title" id="title" class="form-control form-control-sm rounded-0" placeholder="Enter Title" value="{{old('title',$post->title)}}"" />
                                 </div>
 
                                 <div class="col-md-6 form-group mb-3">
                                     <label for="post_id">Class</label>
-                                    <select name="post_id" id="post_id" class="form-control form-control-sm rounded-0" >                                        
-                                        @foreach($posts as $post)
-                                            <option value="{{$post['id']}}"
-                                                @if($post['id'] === $leave['post_id'])
-                                                    selected
-                                                @endif
-                                            >{{$post['title']}}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
+                                    <select name="post_id[]" id="post_id" class="form-control form-control-sm rounded-0" multiple >                                        
 
-                                <div class="col-md-6 form-group mb-3">
-                                    <label for="tag">Tag</label>
-                                    <select name="tag" id="tag" class="form-control form-control-sm rounded-0" >
-                                        @foreach($tags as $tag)
-                                            <option value="{{$tag['id']}}"
-                                                @if($tag['id'] === $leave['tag_id'])
-                                                    selected
-                                                @endif
-                                            >{{$tag['name']}}</option>
+                                        @foreach($posts as $id=>$title)
+                                            <option value="{{$id}}" {{ in_array($id,json_decode($post->post_id,true) ?? []) ? 'selected' : '' }} >{{$title}}</option>
                                         @endforeach
+
                                     </select>
-                                </div>
+                                </div>                               
 
                                 <div class="col-md-12 form-group mb-3">
                                     <label for="content">Content <span class="text-danger">*</span></label>                                
-                                    <textarea name="content" id="content" rows="5" class="form-control form-control-sm rounded-0" placeholder="Say Something...">{{old('content',$leave->content)}}</textarea>
+                                    <textarea name="content" id="content" rows="5" class="form-control form-control-sm rounded-0" placeholder="Say Something...">{{old('content',$post->content)}}</textarea>
                                 </div>
 
                                 <div class="col-md-12 d-flex justify-content-end">                            
-                                    <a href="{{route('leaves.index')}}" class="btn btn-secondary btn-sm rounded-0">Cancel</a>
+                                    <a href="{{route('posts.index')}}" class="btn btn-secondary btn-sm rounded-0">Cancel</a>
                                     <button type="submit" class="btn btn-primary btn-sm rounded-0 ms-3" >Submit</button>
                                 </div>
 
@@ -102,6 +77,10 @@
 @endsection
 
 @section('css')
+
+    <link href="{{asset('assets/libs/select2/select2-develop/dist/css/select2.min.css')}}" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="{{asset('assets/libs/summernote/summernote-lite.min.css')}}" type="text/css" />
+    <link rel="stylesheet" href="{{asset('assets/libs/flatpickr/flatpickr.min.css')}}" type="text/css" />
     <style type="text/css">
         .gallery{
 			width: 100%;
@@ -123,16 +102,21 @@
 			border: 2px dashed #000;
 		}
     </style>
+
+    
 @endsection
 
 @section('scripts')
+
+<script src="{{asset('assets/libs/select2/select2-develop/dist/js/select2.min.js')}}" type="text/javascript"></script>
+<script src="{{asset('assets/libs/summernote/summernote-lite.min.js')}}" type="text/javascript"></script>
+<script src="{{asset('assets/libs/flatpickr/flatpickr.js')}}" type="text/javascript"></script>
+
 <script type="text/javascript">
 
 
         $(document).ready(function(){
-			// console.log("hi");
-
-            // Start Single Profile Preview 
+            // Start Multi Profile Preview 
 
 			var previewimages = function(input,output){
 
@@ -152,8 +136,7 @@
 
                     var filereader = new FileReader();
 
-                    filereader.onload = function(e){
-                        $(output).html("");
+                    filereader.onload = function(e){                       
                         $($.parseHTML('<img>')).attr('src',e.target.result).appendTo(output);
                     }
 
@@ -169,7 +152,31 @@
                 previewimages(this,'label.gallery');
             })
 
-            // End Single Profile Preview 
+            // End Multi Profile Preview 
+
+            $('#post_id').select2({
+                placeholder:"Choose Class"
+            });
+            $('#tag').select2({
+                placeholder:"Choose authorize person"
+            });
+
+            $("#content").summernote({
+                placeholder:'Say Somethings...',
+                height:120,
+                toolbar:[                    
+                    ['font',['bold','underline','clear']],
+                    ['color',['color']],
+                    ['para',['ul','ol','paragraph']],
+                    ['insert',['link']]
+                ]
+            });
+
+            $("#startdate,#enddate").flatpickr({
+                dateFormat: "Y-m-d H:i",
+                minDate:"today",
+                maxDate:new Date().fp_incr(30)
+            });
 
 		});
 

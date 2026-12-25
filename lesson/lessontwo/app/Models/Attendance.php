@@ -31,7 +31,9 @@ class Attendance extends Model
     }
 
     public function student($userid){
-        $students = Student::where('user_id',$userid)->get()->pluck('regnumber');
+
+        $idtoemail =User::where('id',$userid)->get()->pluck('email');
+        $students = Student::where('email',$idtoemail)->get()->pluck('regnumber');
         
         foreach($students as $student){
             return $student;

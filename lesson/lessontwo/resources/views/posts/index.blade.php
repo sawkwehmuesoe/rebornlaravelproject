@@ -24,13 +24,13 @@
                         
                             <div class="row justify-content-end">
 
-                                <div class="col-md-4 col-sm-8 mb-2">
+                                {{-- <div class="col-md-4 col-sm-8 mb-2">
                                     <div class="form-group">
                                         <select name="statusfilter" id="statusfilter" class="form-select form-select-sm rounded-0">
                                             <option selected disabled>Choose Status</option>
                                         </select>
                                     </div>
-                                </div>
+                                </div> --}}
                                 
                                 <div class="col-md-4 col-sm-8 mb-2">
                                     <div class="input-group">
@@ -144,6 +144,7 @@
             $("#bulkdelete-btn").hide();
             $('#selectalls').click(function(){
                 $('.singlechecks').prop('checked',$(this).prop('checked'))
+                togglebulkdeletebtn();
             });
 
             $(document).on('change','.singlechecks',function(){

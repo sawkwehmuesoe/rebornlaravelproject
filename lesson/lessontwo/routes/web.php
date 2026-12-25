@@ -52,8 +52,14 @@ Route::post('/register/step3',[RegisteredUserController::class,'storestep3'])->n
 
 Route::middleware('auth')->group(function () {
 
-    Route::resource('/announcements',AnnouncementsController::class);
-    Route::delete('announcementsbulkdeletes',[AnnouncementsController::class,'bulkdeletes'])->name('announcements.bulkdeletes');
+    Route::get('/announcements',[AnnouncementsController::class,'index'])->name('announcements.index');
+    Route::get('/announcements/create',[AnnouncementsController::class,'create'])->name('announcements.create');
+    Route::post('/announcements',[AnnouncementsController::class,'create'])->name('announcements.store');
+    Route::get('/announcements/{id}',[AnnouncementsController::class,'show'])->name('announcements.show');
+    Route::get('/announcements/{id}/edit',[AnnouncementsController::class,'edit'])->name('announcements.edit');
+    Route::put('/announcements/{id}',[AnnouncementsController::class,'update'])->name('announcements.update');
+    Route::delete('/announcements/{id}',[AnnouncementsController::class,'destroy'])->name('announcements.destroy');
+    Route::delete('/announcementsbulkdeletes',[AnnouncementsController::class,'bulkdeletes'])->name('announcements.bulkdeletes');
 
     Route::resource('/attcodegenerators',AttcodeGeneratorsController::class);
     Route::delete('/attcodegeneratorsbulkdeletes',[AttcodeGeneratorsController::class,'bulkdeletes'])->name("attcodegenerators.bulkdeletes");
@@ -74,7 +80,13 @@ Route::middleware('auth')->group(function () {
     Route::put('/leaves/{id}/updatestage',[LeavesController::class, 'updatestage'])->name('leaves.updatestage');
     Route::delete('leavesbulkdeletes',[LeavesController::class,'bulkdeletes'])->name('leaves.bulkdeletes');
 
-    Route::resource('posts',PostsController::class);
+    Route::get('/posts',[PostsController::class,'index'])->name('posts.index');
+    Route::get('/posts/create',[PostsController::class,'create'])->name('posts.create');
+    Route::post('/posts',[PostsController::class,'create'])->name('posts.store');
+    Route::get('posts/{post}',[PostsController::class,'show'])->name('posts.show');
+    Route::get('posts/{post}/edit',[PostsController::class,'edit'])->name('posts.edit');
+    Route::put('posts/{post}',[PostsController::class,'update'])->name('posts.update');
+    Route::delete('posts/{post}',[PostsController::class,'destroy'])->name('posts.destroy');
     Route::delete('postsbulkdeletes',[PostsController::class,'bulkdeletes'])->name('posts.bulkdeletes');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

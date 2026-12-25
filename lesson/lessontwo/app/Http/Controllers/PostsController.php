@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Carbon;
+use App\Models\Day;
 use App\Models\Post;
 use App\Models\Tag;
 use App\Models\Type;
@@ -29,7 +30,7 @@ class PostsController extends Controller
             $query->where('title','like','%'.$namefilter.'%');
         }
 
-        $posts = $query->paginate(5)->appends($request->except('page'));
+        $posts = $query->orderBy('created_at','desc')->paginate(5)->appends($request->except('page'));
         return view('posts.index',compact('posts'));
     }
 
@@ -39,12 +40,13 @@ class PostsController extends Controller
     public function create()
     {
         $data['attshows'] = Status::whereIn('id',[3,4])->get();
-        $data['types'] = Type::whereIn('id',[1,2])->get();
-        $data['tags'] = Tag::all();
+        $data['days'] = Day::where('status_id',3)->get();
         $data['statuses'] = Status::whereIn('id',[7,10,11])->get();
-        // $data['gettoday'] = Carbon::today()->format('Y-m-d'); 
-        // $data['gettime'] = Carbon::today()->format('Y-m-d'); 
-        return view('leaves.create',$data);
+        $data['tags'] = Tag::where('status_id',3)->get();
+        $data['types'] = Type::whereIn('id',[1,2])->get();
+        $data['gettoday'] = Carbon::today()->format('Y-m-d'); 
+        $data['gettime'] = Carbon::now()->format('H:i'); 
+        return view('posts.create',$data);
     }
 
     /**
